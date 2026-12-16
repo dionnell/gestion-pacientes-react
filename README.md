@@ -41,6 +41,7 @@ src/
 ├── features/
 │   ├── auth/             # login, registro, sesión y rutas protegidas (Fase 1)
 │   ├── users/            # equipo de la organización (solo ADMIN)
+│   ├── patients/         # pacientes, consentimiento y auditoría (Fase 2)
 │   └── health/           # feature de ejemplo
 │       ├── api/          #   llamadas a la API
 │       ├── hooks/        #   hooks de React Query
@@ -49,7 +50,7 @@ src/
 │       └── index.ts      #   API pública del módulo
 ├── lib/utils.ts          # cn(): une clases de Tailwind
 ├── pages/                # una página por ruta; solo componen features
-│   (login, registro, inicio, equipo)
+│   (login, registro, inicio, equipo, pacientes)
 └── styles/
 ```
 
@@ -61,7 +62,7 @@ Reglas del proyecto:
 4. Imports con alias `@/` (apunta a `src/`).
 5. Los componentes son pequeños y de una sola responsabilidad.
 
-Features que vienen según el plan: `patients` (Fase 2), `appointments` (Fase 3), `sessions` y `goals` (Fase 4), `indications` (Fase 6).
+Features que vienen según el plan:, `appointments` (Fase 3), `sessions` y `goals` (Fase 4), `indications` (Fase 6).
 
 ### Interfaz: Tailwind + shadcn/ui
 
@@ -82,7 +83,13 @@ Features que vienen según el plan: `patients` (Fase 2), `appointments` (Fase 3)
 
 - El **access token vive solo en memoria** y el **refresh token en una cookie httpOnly** que gestiona la API. Al recargar la página, la app recupera la sesión llamando a `/auth/refresh`.
 - Si una petición responde 401, el cliente HTTP renueva la sesión una vez y reintenta (`core/http`).
-- Rutas: `/login`, `/register`, `/` (privada) y `/users` (solo administradores). El control por rol en el front es solo de comodidad: la API vuelve a validar los permisos.
+- Rutas: `/login`, `/register`, `/` (privada), `/patients`, `/patients/new`, `/patients/:id`, `/patients/:id/edit` y `/users` (solo administradores). El control por rol en el front es solo de comodidad: la API vuelve a validar los permisos.
+
+### Pacientes (Fase 2)
+
+- La lista guarda la búsqueda, el filtro y la página en la URL (`/patients?q=camila&status=ARCHIVED&page=2`).
+- La ficha muestra los datos, el estado de cada consentimiento (Vigente, Desactualizado, Pendiente) con su historial, y, solo para administradores, el historial de accesos.
+- Archivar y restaurar solo están disponibles para administradores y profesionales; la API vuelve a validar los permisos.
 
 ### Tipos compartidos con la API
 

@@ -23,6 +23,22 @@ export const router = createBrowserRouter([
             lazy: async () => ({ Component: (await import('@/pages/dashboard-page')).DashboardPage }),
           },
           {
+            path: '/patients',
+            lazy: async () => ({ Component: (await import('@/pages/patients-page')).PatientsPage }),
+          },
+          {
+            path: '/patients/new',
+            lazy: async () => ({ Component: (await import('@/pages/patient-new-page')).PatientNewPage }),
+          },
+          {
+            path: '/patients/:id',
+            lazy: async () => ({ Component: (await import('@/pages/patient-detail-page')).PatientDetailPage }),
+          },
+          {
+            path: '/patients/:id/edit',
+            lazy: async () => ({ Component: (await import('@/pages/patient-edit-page')).PatientEditPage }),
+          },
+          {
             element: <RequireRole roles={['ADMIN']} />,
             children: [
               {
