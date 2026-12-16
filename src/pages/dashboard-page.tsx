@@ -9,14 +9,17 @@ export function DashboardPage() {
 
   return (
     <div className="grid gap-6">
-      <div className="grid gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight">Hola, {user.firstName}</h1>
-        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <Badge variant="secondary">{ROLE_LABELS[user.role]}</Badge>
-          {user.profession && <Badge variant="outline">{PROFESSION_LABELS[user.profession]}</Badge>}
-          <span className="inline-flex items-center gap-1.5">
-            <Building2 className="size-4" aria-hidden /> {user.organization.name}
-          </span>
+      <div className="flex items-center gap-4">
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <Building2 className="size-7" aria-hidden />
+        </span>
+        <div className="grid min-w-0 gap-1">
+          <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{user.organization.name}</h1>
+          <div className="flex flex-wrap items-center gap-2 text-base text-muted-foreground">
+            <span>Hola, {user.firstName}</span>
+            <Badge variant="secondary">{ROLE_LABELS[user.role]}</Badge>
+            {user.profession && <Badge variant="outline">{PROFESSION_LABELS[user.profession]}</Badge>}
+          </div>
         </div>
       </div>
       <HealthStatusCard />

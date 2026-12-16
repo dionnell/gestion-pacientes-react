@@ -30,7 +30,13 @@ export function AppLayout() {
     <div className="min-h-svh">
       <header className="sticky top-0 z-10 border-b bg-card/80 backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <Brand />
+          <div className="flex min-w-0 items-center gap-3">
+            <Brand />
+            <span className="hidden h-6 w-px bg-border sm:block" aria-hidden />
+            <span className="max-w-48 truncate text-base font-semibold sm:max-w-72" title={user.organization.name}>
+              {user.organization.name}
+            </span>
+          </div>
           <nav aria-label="Principal" className="flex flex-1 items-center gap-1">
             <NavItem to="/" end>
               <LayoutDashboard aria-hidden /> Inicio
