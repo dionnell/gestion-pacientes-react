@@ -1,7 +1,7 @@
 # Pacientes Web
 
 Frontend de la app de gestión de pacientes y citas para kinesiólogos y psicólogos.
-**React + TypeScript + Vite**, desplegado en Vercel. Consume la API `pacientes-api`.
+**React + TypeScript + Vite + Tailwind CSS + shadcn/ui**, desplegado en Vercel. Consume la API `pacientes-api`.
 
 ## Puesta en marcha
 
@@ -31,18 +31,25 @@ Organización **por funcionalidad (feature-based)**: cada feature es un módulo 
 ```
 src/
 ├── main.tsx
-├── app/                  # composición: providers, router, componente raíz
+├── app/                  # composición: providers, router, layout, componente raíz
+├── components/
+│   ├── ui/               # componentes de shadcn/ui (button, card, form, select, table…)
+│   └── …                 # componentes compartidos (brand, auth-shell)
 ├── core/                 # infraestructura transversal
 │   ├── config/           #   variables de entorno validadas
 │   └── http/             #   cliente HTTP y ApiError
 ├── features/
+│   ├── auth/             # login, registro, sesión y rutas protegidas (Fase 1)
+│   ├── users/            # equipo de la organización (solo ADMIN)
 │   └── health/           # feature de ejemplo
 │       ├── api/          #   llamadas a la API
 │       ├── hooks/        #   hooks de React Query
 │       ├── components/   #   componentes de la feature
 │       ├── model/        #   tipos
 │       └── index.ts      #   API pública del módulo
+├── lib/utils.ts          # cn(): une clases de Tailwind
 ├── pages/                # una página por ruta; solo componen features
+│   (login, registro, inicio, equipo)
 └── styles/
 ```
 
@@ -54,7 +61,28 @@ Reglas del proyecto:
 4. Imports con alias `@/` (apunta a `src/`).
 5. Los componentes son pequeños y de una sola responsabilidad.
 
-Features que vienen según el plan: `auth` (Fase 1), `patients` (Fase 2), `appointments` (Fase 3), `sessions` y `goals` (Fase 4), `indications` (Fase 6).
+Features que vienen según el plan: `patients` (Fase 2), `appointments` (Fase 3), `sessions` y `goals` (Fase 4), `indications` (Fase 6).
+
+### Interfaz: Tailwind + shadcn/ui
+
+- **Tailwind CSS v4** (plugin de Vite, sin `tailwind.config`). El tema (colores de la marca, modo claro y oscuro) está en `src/styles/global.css` como variables CSS: cambiando `--primary` y compañía cambia toda la app.
+- **shadcn/ui**: los componentes viven en `src/components/ui` como código propio (se pueden editar). Para agregar más:
+
+  ```bash
+  npx shadcn@latest add dialog dropdown-menu tabs
+  ```
+
+  `components.json` ya está configurado (estilo new-york, alias `@/`).
+- **Modo oscuro** automático según el sistema (clase `dark`, aplicada en `index.html` antes de pintar).
+- **Formularios:** `react-hook-form` + `zod` con los componentes `Form` de shadcn. Los esquemas viven en `features/<x>/model/*.schemas.ts` y replican las reglas de la API.
+- **Notificaciones:** `sonner` (`toast.success(...)`). **Íconos:** `lucide-react`.
+- Regla: los estilos se escriben con clases de Tailwind y `cn()`; no se agrega CSS suelto.
+
+### Sesión (Fase 1)
+
+- El **access token vive solo en memoria** y el **refresh token en una cookie httpOnly** que gestiona la API. Al recargar la página, la app recupera la sesión llamando a `/auth/refresh`.
+- Si una petición responde 401, el cliente HTTP renueva la sesión una vez y reintenta (`core/http`).
+- Rutas: `/login`, `/register`, `/` (privada) y `/users` (solo administradores). El control por rol en el front es solo de comodidad: la API vuelve a validar los permisos.
 
 ### Tipos compartidos con la API
 
