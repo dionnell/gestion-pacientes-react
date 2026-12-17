@@ -1,6 +1,8 @@
 export { AuthProvider } from './context/auth-provider'
 export { useAuth } from './hooks/use-auth'
+export { ForgotPasswordForm } from './components/forgot-password-form'
 export { LoginForm } from './components/login-form'
+export { ResetPasswordForm } from './components/reset-password-form'
 export { RegisterForm } from './components/register-form'
 export { RequireAuth } from './components/require-auth'
 export { RequireRole } from './components/require-role'

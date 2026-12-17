@@ -83,7 +83,11 @@ Features que vienen según el plan:, `appointments` (Fase 3), `sessions` y `goal
 
 - El **access token vive solo en memoria** y el **refresh token en una cookie httpOnly** que gestiona la API. Al recargar la página, la app recupera la sesión llamando a `/auth/refresh`.
 - Si una petición responde 401, el cliente HTTP renueva la sesión una vez y reintenta (`core/http`).
-- Rutas: `/login`, `/register`, `/` (privada), `/patients`, `/patients/new`, `/patients/:id`, `/patients/:id/edit` y `/users` (solo administradores). El control por rol en el front es solo de comodidad: la API vuelve a validar los permisos.
+- Rutas: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/` (privada), `/patients`, `/patients/new`, `/patients/:id`, `/patients/:id/edit` y `/users` (solo administradores). El control por rol en el front es solo de comodidad: la API vuelve a validar los permisos.
+
+### Recuperación de contraseña
+
+`/forgot-password` pide el correo (el mensaje es el mismo exista o no la cuenta) y `/reset-password` lee el token del fragmento `#token=` del enlace, lo quita de la barra de direcciones y pide la contraseña nueva dos veces.
 
 ### Pacientes (Fase 2)
 
