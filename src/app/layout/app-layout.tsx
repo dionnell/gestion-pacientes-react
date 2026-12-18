@@ -1,4 +1,4 @@
-import { LayoutDashboard, LogOut, UserRound, Users } from 'lucide-react'
+import { CalendarDays, LayoutDashboard, LogOut, UserRound, Users } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { Brand } from '@/components/brand'
 import { Button } from '@/components/ui/button'
@@ -40,6 +40,9 @@ export function AppLayout() {
           <nav aria-label="Principal" className="flex flex-1 items-center gap-1">
             <NavItem to="/" end>
               <LayoutDashboard aria-hidden /> Inicio
+            </NavItem>
+            <NavItem to="/agenda">
+              <CalendarDays aria-hidden /> Agenda
             </NavItem>
             <NavItem to="/patients">
               <UserRound aria-hidden /> Pacientes

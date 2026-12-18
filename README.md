@@ -42,6 +42,7 @@ src/
 │   ├── auth/             # login, registro, sesión y rutas protegidas (Fase 1)
 │   ├── users/            # equipo de la organización (solo ADMIN)
 │   ├── patients/         # pacientes, consentimiento y auditoría (Fase 2)
+│   ├── agenda/           # calendario, citas, sesiones recurrentes y horarios (Fase 3)
 │   └── health/           # feature de ejemplo
 │       ├── api/          #   llamadas a la API
 │       ├── hooks/        #   hooks de React Query
@@ -50,7 +51,7 @@ src/
 │       └── index.ts      #   API pública del módulo
 ├── lib/utils.ts          # cn(): une clases de Tailwind
 ├── pages/                # una página por ruta; solo componen features
-│   (login, registro, inicio, equipo, pacientes)
+│   (login, registro, inicio, equipo, pacientes, agenda)
 └── styles/
 ```
 
@@ -83,7 +84,16 @@ Features que vienen según el plan:, `appointments` (Fase 3), `sessions` y `goal
 
 - El **access token vive solo en memoria** y el **refresh token en una cookie httpOnly** que gestiona la API. Al recargar la página, la app recupera la sesión llamando a `/auth/refresh`.
 - Si una petición responde 401, el cliente HTTP renueva la sesión una vez y reintenta (`core/http`).
-- Rutas: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/` (privada), `/patients`, `/patients/new`, `/patients/:id`, `/patients/:id/edit` y `/users` (solo administradores). El control por rol en el front es solo de comodidad: la API vuelve a validar los permisos.
+- Rutas: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/` (privada), `/agenda`, `/agenda/settings`, `/patients`, `/patients/new`, `/patients/:id`, `/patients/:id/edit` y `/users` (solo administradores). El control por rol en el front es solo de comodidad: la API vuelve a validar los permisos.
+
+### Agenda (Fase 3)
+
+- **Calendario por día o semana** (`/agenda`). Fecha, vista y profesional viven en la URL. Un clic en un espacio vacío abre "Nueva cita" con esa fecha y hora; el horario fuera de atención se ve sombreado.
+- **Nueva cita:** busca al paciente, elige profesional, fecha, hora y duración (se propone la del profesional, mínimo 45 min). Con "Repetir" se configuran sesiones recurrentes (cada 1 a 4 semanas, días de la semana y cantidad de sesiones) y se ve un resumen antes de agendar. Si alguna sesión choca, se listan los conflictos y se puede "Agendar solo las disponibles".
+- **Detalle de la cita:** confirmar, marcar realizada o no asistió (cuando ya comenzó), reprogramar, cancelar solo esa o esa y las siguientes de la serie.
+- **Bloquear horario:** vacaciones, reuniones, feriados o cierres (de un profesional o de toda la consulta).
+- **Horario y duración** (`/agenda/settings`): cada profesional define cuánto dura su cita y cuándo atiende (por defecto, lunes a viernes de 10:00 a 18:00).
+- **Horas:** el servidor guarda UTC; aquí se muestran siempre en hora de Chile con `Intl` (`lib/clinic-time.ts`), sin importar la zona del computador. Las fechas de calendario (`YYYY-MM-DD`) se manejan como texto.
 
 ### Recuperación de contraseña
 

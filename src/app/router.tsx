@@ -31,6 +31,19 @@ export const router = createBrowserRouter([
             lazy: async () => ({ Component: (await import('@/pages/dashboard-page')).DashboardPage }),
           },
           {
+            path: '/agenda',
+            lazy: async () => ({ Component: (await import('@/pages/agenda-page')).AgendaPage }),
+          },
+          {
+            element: <RequireRole roles={['ADMIN', 'PROFESSIONAL']} />,
+            children: [
+              {
+                path: '/agenda/settings',
+                lazy: async () => ({ Component: (await import('@/pages/agenda-settings-page')).AgendaSettingsPage }),
+              },
+            ],
+          },
+          {
             path: '/patients',
             lazy: async () => ({ Component: (await import('@/pages/patients-page')).PatientsPage }),
           },

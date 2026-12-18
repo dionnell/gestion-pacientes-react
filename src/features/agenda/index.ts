@@ -1,0 +1,8 @@
+export { AgendaToolbar, ALL_PROFESSIONALS, type AgendaView } from './components/agenda-toolbar'
+export { AppointmentDetailsDialog } from './components/appointment-details-dialog'
+export { AppointmentFormDialog } from './components/appointment-form-dialog'
+export { CalendarGrid } from './components/calendar-grid'
+export { ProfessionalSettingsForm } from './components/professional-settings-form'
+export { CreateTimeBlockDialog, TimeBlockDetailsDialog } from './components/time-block-dialogs'
+export { useAgenda, useProfessionals } from './hooks/use-agenda'
+export type { Appointment, Professional, TimeBlock } from './model/agenda.types'
