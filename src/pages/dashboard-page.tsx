@@ -1,6 +1,7 @@
 import { Building2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { PROFESSION_LABELS, ROLE_LABELS, useAuth } from '@/features/auth'
+import { TodayAppointments } from '@/features/agenda'
 import { HealthStatusCard } from '@/features/health'
 
 export function DashboardPage() {
@@ -22,6 +23,7 @@ export function DashboardPage() {
           </div>
         </div>
       </div>
+      <TodayAppointments />
       <HealthStatusCard />
     </div>
   )

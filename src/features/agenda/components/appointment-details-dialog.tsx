@@ -11,16 +11,8 @@ import { getErrorMessage } from '@/core/http/api-error'
 import { useNow } from '@/hooks/use-now'
 import { formatClinicTime, formatDayLong, isNotAfterNow, toClinicMoment, todayInClinic } from '@/lib/clinic-time'
 import { useCancelSeries, useRescheduleAppointment, useSetAppointmentStatus } from '../hooks/use-agenda'
-import { STATUS_LABELS } from '../model/labels'
+import { STATUS_BADGE_VARIANTS, STATUS_LABELS } from '../model/labels'
 import type { Appointment, AppointmentStatus } from '../model/agenda.types'
-
-const STATUS_BADGE: Record<AppointmentStatus, 'default' | 'success' | 'secondary' | 'destructive' | 'outline'> = {
-  SCHEDULED: 'default',
-  CONFIRMED: 'success',
-  COMPLETED: 'secondary',
-  CANCELLED: 'outline',
-  NO_SHOW: 'destructive',
-}
 
 interface AppointmentDetailsDialogProps {
   appointment: Appointment | null
@@ -111,7 +103,7 @@ function Details({
       </DialogHeader>
 
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Badge variant={STATUS_BADGE[appointment.status]}>{STATUS_LABELS[appointment.status]}</Badge>
+        <Badge variant={STATUS_BADGE_VARIANTS[appointment.status]}>{STATUS_LABELS[appointment.status]}</Badge>
         <span className="text-muted-foreground">
           con {appointment.professional.firstName} {appointment.professional.lastName}
         </span>
@@ -210,6 +202,23 @@ function Details({
           </Button>
           <Button variant="outline" onClick={() => setMode('cancel')}>
             <XCircle aria-hidden /> Cancelar
+          </Button>
+        </div>
+      )}
+
+      {mode === 'view' && canManage && appointment.status === 'NO_SHOW' && (
+        <div className="grid gap-2 rounded-lg border p-3">
+          <p className="text-sm text-muted-foreground">
+            Si el paciente sí asistió (por ejemplo, la cita pasó a "No asistió" automáticamente al terminar el día),
+            puedes corregirlo.
+          </p>
+          <Button
+            className="justify-self-start"
+            variant="secondary"
+            disabled={busy}
+            onClick={() => changeStatus('COMPLETED', 'Cita marcada como realizada')}
+          >
+            <CircleCheck aria-hidden /> Marcar como realizada
           </Button>
         </div>
       )}

@@ -89,6 +89,8 @@ Features que vienen según el plan:, `appointments` (Fase 3), `sessions` y `goal
 ### Agenda (Fase 3)
 
 - **Calendario por día o semana** (`/agenda`). Fecha, vista y profesional viven en la URL. Un clic en un espacio vacío abre "Nueva cita" con esa fecha y hora; el horario fuera de atención se ve sombreado.
+- **Inicio con las citas de hoy:** lista las citas del día (hora de Chile) con su estado y acciones rápidas (Confirmar, Realizada, No asistió, o "Sí asistió" para corregir una inasistencia). Se actualiza sola cada minuto. Un profesional ve solo las suyas; administración y secretaría, las de todos.
+- **Cierre automático:** al terminar el día, las citas que sigan "Agendadas" pasan a "No asistió" (lo hace el backend; el inicio y la agenda lo reflejan).
 - **No se puede agendar en el pasado:** ni antes ni justo a la hora actual. Al hacer clic en una hora que ya pasó (sombreada) se avisa, "Nueva cita" propone el próximo cuarto de hora y el formulario valida la fecha y hora.
 - **Nueva cita:** busca al paciente, elige profesional, fecha, hora y duración (se propone la del profesional, mínimo 45 min). Con "Repetir" se configuran sesiones recurrentes (cada 1 a 4 semanas, días de la semana y cantidad de sesiones) y se ve un resumen antes de agendar. Si alguna sesión choca, se listan los conflictos y se puede "Agendar solo las disponibles".
 - **Detalle de la cita:** confirmar, marcar realizada o no asistió (cuando ya comenzó), reprogramar, cancelar solo esa o esa y las siguientes de la serie.

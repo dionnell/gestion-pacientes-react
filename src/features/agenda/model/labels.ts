@@ -36,3 +36,14 @@ export const WEEKDAY_INITIALS: Record<number, string> = {
   6: 'S',
   7: 'D',
 }
+
+export const STATUS_BADGE_VARIANTS: Record<
+  AppointmentStatus,
+  'default' | 'success' | 'secondary' | 'destructive' | 'outline'
+> = {
+  SCHEDULED: 'default',
+  CONFIRMED: 'success',
+  COMPLETED: 'secondary',
+  CANCELLED: 'outline',
+  NO_SHOW: 'destructive',
+}

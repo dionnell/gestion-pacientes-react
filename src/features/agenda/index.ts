@@ -3,6 +3,7 @@ export { AppointmentDetailsDialog } from './components/appointment-details-dialo
 export { AppointmentFormDialog } from './components/appointment-form-dialog'
 export { CalendarGrid } from './components/calendar-grid'
 export { ProfessionalSettingsForm } from './components/professional-settings-form'
+export { TodayAppointments } from './components/today-appointments'
 export { CreateTimeBlockDialog, TimeBlockDetailsDialog } from './components/time-block-dialogs'
 export { useAgenda, useProfessionals } from './hooks/use-agenda'
 export type { Appointment, Professional, TimeBlock } from './model/agenda.types'

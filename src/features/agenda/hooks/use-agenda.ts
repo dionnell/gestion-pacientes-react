@@ -9,11 +9,16 @@ import type {
 
 const AGENDA_KEY = ['agenda'] as const
 
-export function useAgenda(range: { from: string; to: string }, professionalId?: string) {
+export function useAgenda(
+  range: { from: string; to: string },
+  professionalId?: string,
+  options?: { refetchIntervalMs?: number },
+) {
   return useQuery({
     queryKey: [...AGENDA_KEY, 'range', range.from, range.to, professionalId ?? 'all'],
     queryFn: ({ signal }) => agendaApi.get({ ...range, professionalId }, signal),
     placeholderData: keepPreviousData, // sin parpadeos al cambiar de semana
+    refetchInterval: options?.refetchIntervalMs,
   })
 }
 
