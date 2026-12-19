@@ -89,6 +89,7 @@ Features que vienen según el plan:, `appointments` (Fase 3), `sessions` y `goal
 ### Agenda (Fase 3)
 
 - **Calendario por día o semana** (`/agenda`). Fecha, vista y profesional viven en la URL. Un clic en un espacio vacío abre "Nueva cita" con esa fecha y hora; el horario fuera de atención se ve sombreado.
+- **No se puede agendar en el pasado:** ni antes ni justo a la hora actual. Al hacer clic en una hora que ya pasó (sombreada) se avisa, "Nueva cita" propone el próximo cuarto de hora y el formulario valida la fecha y hora.
 - **Nueva cita:** busca al paciente, elige profesional, fecha, hora y duración (se propone la del profesional, mínimo 45 min). Con "Repetir" se configuran sesiones recurrentes (cada 1 a 4 semanas, días de la semana y cantidad de sesiones) y se ve un resumen antes de agendar. Si alguna sesión choca, se listan los conflictos y se puede "Agendar solo las disponibles".
 - **Detalle de la cita:** confirmar, marcar realizada o no asistió (cuando ya comenzó), reprogramar, cancelar solo esa o esa y las siguientes de la serie.
 - **Bloquear horario:** vacaciones, reuniones, feriados o cierres (de un profesional o de toda la consulta).

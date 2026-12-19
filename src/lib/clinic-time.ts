@@ -111,3 +111,21 @@ export function formatMonthYear(date: string): string {
 export function formatDayMonth(date: string): string {
   return dayMonthFormatter.format(atNoonUtc(date))
 }
+
+/** ¿Esa fecha y hora (de Chile) ya pasaron o son justo ahora? Una cita debe ser posterior al momento actual. */
+export function isNotAfterNow(date: string, time: string, now: Date = new Date()): boolean {
+  const current = toClinicMoment(now.toISOString())
+  return date < current.date || (date === current.date && timeToMinutes(time) <= current.minutes)
+}
+
+/**
+ * Hora que se propone al abrir "Nueva cita": las 10:00 y, si la fecha es hoy,
+ * el próximo cuarto de hora posterior a ahora (para que no quede en el pasado).
+ */
+export function suggestedStartTime(date: string, now: Date = new Date()): string {
+  const current = toClinicMoment(now.toISOString())
+  if (date !== current.date) return '10:00'
+
+  const next = (Math.floor(current.minutes / 15) + 1) * 15
+  return next > 20 * 60 ? '10:00' : minutesToTime(Math.max(next, 10 * 60))
+}

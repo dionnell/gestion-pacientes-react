@@ -10,7 +10,7 @@ export const STATUS_LABELS: Record<AppointmentStatus, string> = {
 
 export const VIOLATION_LABELS: Record<SlotViolation, string> = {
   INVALID_TIME: 'esa hora no existe ese día (cambio de horario)',
-  PAST: 'la fecha ya pasó',
+  PAST: 'la fecha y hora ya pasaron',
   OUTSIDE_HOURS: 'fuera del horario de atención',
   BLOCKED: 'horario bloqueado',
   OVERLAP: 'el profesional ya tiene una cita',

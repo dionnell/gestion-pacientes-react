@@ -1,6 +1,7 @@
 import { TriangleAlert } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { toast } from 'sonner'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/features/auth'
@@ -18,7 +19,7 @@ import {
   type Appointment,
   type TimeBlock,
 } from '@/features/agenda'
-import { addDays, startOfWeek, todayInClinic } from '@/lib/clinic-time'
+import { addDays, isNotAfterNow, startOfWeek, suggestedStartTime, todayInClinic } from '@/lib/clinic-time'
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
@@ -95,6 +96,8 @@ export function AgendaPage() {
     block.professionalId === null ? !isProfessionalUser : !isProfessionalUser || block.professionalId === user.id
 
   const step = view === 'week' ? 7 : 1
+  // Si todo lo que se ve ya pasó, se propone hoy.
+  const startDay = days.find((day) => day >= today) ?? today
   const defaultProfessionalId = professionalFilter === ALL_PROFESSIONALS ? undefined : professionalFilter
 
   if (professionalsQuery.isSuccess && professionals.length === 0) {
@@ -137,13 +140,7 @@ export function AgendaPage() {
         onToday={() => update({ date: today })}
         onProfessionalChange={(pro) => update({ pro })}
         onShowCancelledChange={setShowCancelled}
-        onNewAppointment={() =>
-          setNewAppointment({
-            open: true,
-            date: days.includes(today) ? today : days[0],
-            time: '10:00',
-          })
-        }
+        onNewAppointment={() => setNewAppointment({ open: true, date: startDay, time: suggestedStartTime(startDay) })}
         onNewBlock={() => setNewBlockOpen(true)}
       />
 
@@ -158,7 +155,13 @@ export function AgendaPage() {
           workingHours={selectedProfessional?.settings.workingHours}
           showProfessional={professionalFilter === ALL_PROFESSIONALS && professionals.length > 1}
           today={today}
-          onSlotSelect={(slotDate, time) => setNewAppointment({ open: true, date: slotDate, time })}
+          onSlotSelect={(slotDate, time) => {
+            if (isNotAfterNow(slotDate, time)) {
+              toast.info('No se puede agendar en una fecha y hora que ya pasó')
+              return
+            }
+            setNewAppointment({ open: true, date: slotDate, time })
+          }}
           onAppointmentSelect={setSelectedAppointment}
           onBlockSelect={setSelectedBlock}
         />
@@ -179,7 +182,7 @@ export function AgendaPage() {
         professionals={professionals}
         defaultProfessionalId={defaultProfessionalId}
         lockedProfessionalId={isProfessionalUser ? user.id : undefined}
-        defaultDate={days.includes(today) ? today : days[0]}
+        defaultDate={startDay}
       />
       <AppointmentDetailsDialog
         appointment={selectedAppointment}

@@ -102,7 +102,8 @@ export function CalendarGrid({
               blocks={blocks}
               workingHours={workingHours}
               showProfessional={showProfessional}
-              nowLineMinutes={day === today ? nowMinutes.minutes : null}
+              today={today}
+              nowMinutes={nowMinutes.minutes}
               onSlotSelect={onSlotSelect}
               onAppointmentSelect={onAppointmentSelect}
               onBlockSelect={onBlockSelect}
@@ -120,7 +121,9 @@ interface DayColumnProps extends Pick<
 > {
   day: string
   appointments: Appointment[]
-  nowLineMinutes: number | null
+  today: string
+  /** Minutos transcurridos hoy en hora de Chile */
+  nowMinutes: number
 }
 
 function DayColumn({
@@ -129,7 +132,8 @@ function DayColumn({
   blocks,
   workingHours,
   showProfessional,
-  nowLineMinutes,
+  today,
+  nowMinutes,
   onSlotSelect,
   onAppointmentSelect,
   onBlockSelect,
@@ -170,6 +174,16 @@ function DayColumn({
           style={{ top: minuteToPx(hour * 60), height: HOUR_HEIGHT_PX }}
         />
       ))}
+
+      {/* Lo que ya pasó no se puede agendar */}
+      {day <= today && (
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 bg-muted/50"
+          style={{
+            height: Math.max(0, minuteToPx(Math.min(day < today ? GRID_END_MINUTE : nowMinutes, GRID_END_MINUTE))),
+          }}
+        />
+      )}
 
       {/* Fuera del horario de atención */}
       {workingHours && (
@@ -249,10 +263,10 @@ function DayColumn({
         )
       })}
 
-      {nowLineMinutes !== null && nowLineMinutes >= GRID_START_MINUTE && nowLineMinutes <= GRID_END_MINUTE && (
+      {day === today && nowMinutes >= GRID_START_MINUTE && nowMinutes <= GRID_END_MINUTE && (
         <div
           className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-destructive"
-          style={{ top: minuteToPx(nowLineMinutes) }}
+          style={{ top: minuteToPx(nowMinutes) }}
         />
       )}
     </div>

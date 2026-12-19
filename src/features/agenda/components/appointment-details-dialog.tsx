@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { getErrorMessage } from '@/core/http/api-error'
 import { useNow } from '@/hooks/use-now'
-import { formatClinicTime, formatDayLong, toClinicMoment } from '@/lib/clinic-time'
+import { formatClinicTime, formatDayLong, isNotAfterNow, toClinicMoment, todayInClinic } from '@/lib/clinic-time'
 import { useCancelSeries, useRescheduleAppointment, useSetAppointmentStatus } from '../hooks/use-agenda'
 import { STATUS_LABELS } from '../model/labels'
 import type { Appointment, AppointmentStatus } from '../model/agenda.types'
@@ -123,7 +123,13 @@ function Details({
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5">
               <Label htmlFor="reschedule-date">Nueva fecha</Label>
-              <Input id="reschedule-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+              <Input
+                id="reschedule-date"
+                type="date"
+                min={todayInClinic(now)}
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+              />
             </div>
             <div className="grid gap-1.5">
               <Label htmlFor="reschedule-time">Nueva hora</Label>
@@ -136,9 +142,12 @@ function Details({
               />
             </div>
           </div>
+          {date && time && isNotAfterNow(date, time, now) && (
+            <p className="text-xs text-destructive">La nueva fecha y hora deben ser posteriores al momento actual.</p>
+          )}
           <p className="text-xs text-muted-foreground">Al reprogramar, la cita vuelve a quedar como "Agendada".</p>
           <div className="flex gap-2">
-            <Button onClick={submitReschedule} disabled={busy || !date || !time}>
+            <Button onClick={submitReschedule} disabled={busy || !date || !time || isNotAfterNow(date, time, now)}>
               Guardar
             </Button>
             <Button variant="outline" onClick={() => setMode('view')}>
