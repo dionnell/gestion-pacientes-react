@@ -6,4 +6,5 @@ export { ProfessionalSettingsForm } from './components/professional-settings-for
 export { TodayAppointments } from './components/today-appointments'
 export { CreateTimeBlockDialog, TimeBlockDetailsDialog } from './components/time-block-dialogs'
 export { useAgenda, useProfessionals } from './hooks/use-agenda'
+export { STATUS_BADGE_VARIANTS, STATUS_LABELS } from './model/labels'
 export type { Appointment, Professional, TimeBlock } from './model/agenda.types'

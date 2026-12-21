@@ -2,11 +2,12 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatDateTime } from '@/lib/format'
 import { usePatientAudit } from '../hooks/use-patients'
-import { AUDIT_ACTION_LABELS, CONSENT_LABELS, FIELD_LABELS } from '../model/labels'
+import { AUDIT_ACTION_LABELS, AUDIT_SECTION_LABELS, CONSENT_LABELS, FIELD_LABELS } from '../model/labels'
 import type { AuditEvent, ConsentType } from '../model/patients.types'
 
 function describe(event: AuditEvent): string {
-  const base = AUDIT_ACTION_LABELS[event.action]
+  const section = event.metadata?.section ? AUDIT_SECTION_LABELS[event.metadata.section] : undefined
+  const base = section ? `${AUDIT_ACTION_LABELS[event.action]} (${section})` : AUDIT_ACTION_LABELS[event.action]
   const fields = event.metadata?.fields
   const types = event.metadata?.types
   if (fields?.length) return `${base}: ${fields.map((field) => FIELD_LABELS[field] ?? field).join(', ')}`

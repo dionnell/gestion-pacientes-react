@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ApiError } from '@/core/http/api-error'
 import { useAuth } from '@/features/auth'
+import { PatientClinicalSection } from '@/features/clinical'
 import {
   ArchivePatientButton,
   ConsentCard,
@@ -93,6 +94,7 @@ export function PatientDetailPage() {
 
       <PatientData patient={patient} />
       <ConsentCard patient={patient} />
+      {user?.profession && <PatientClinicalSection patientId={patient.id} canEdit={patient.status === 'ACTIVE'} />}
       {user?.role === 'ADMIN' && <PatientAuditCard patientId={patient.id} />}
     </div>
   )

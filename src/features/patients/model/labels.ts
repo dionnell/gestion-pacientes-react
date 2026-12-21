@@ -27,4 +27,17 @@ export const FIELD_LABELS: Record<string, string> = {
   phone: 'teléfono',
   birthDate: 'fecha de nacimiento',
   reasonForVisit: 'motivo de consulta',
+  evolution: 'evolución',
+  privateNote: 'nota privada',
+  template: 'campos de la plantilla',
+  goalProgress: 'avance de objetivos',
+  description: 'descripción',
+  status: 'estado',
+  targetDate: 'fecha meta',
+}
+
+export const AUDIT_SECTION_LABELS: Record<string, string> = {
+  sessions: 'sesiones',
+  goals: 'objetivos terapéuticos',
+  clinical: 'ficha clínica',
 }

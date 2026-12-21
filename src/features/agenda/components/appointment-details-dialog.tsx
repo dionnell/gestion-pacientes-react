@@ -1,4 +1,4 @@
-import { CalendarClock, CircleCheck, UserX, XCircle } from 'lucide-react'
+import { CalendarClock, CircleCheck, NotebookPen, UserX, XCircle } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -18,14 +18,23 @@ interface AppointmentDetailsDialogProps {
   appointment: Appointment | null
   /** false cuando el usuario solo puede ver (un profesional no gestiona la agenda de otro). */
   canManage: boolean
+  /** Profesionales de la salud: pueden abrir la ficha de la sesión. */
+  canViewSession: boolean
   onClose: () => void
 }
 
-export function AppointmentDetailsDialog({ appointment, canManage, onClose }: AppointmentDetailsDialogProps) {
+export function AppointmentDetailsDialog({
+  appointment,
+  canManage,
+  canViewSession,
+  onClose,
+}: AppointmentDetailsDialogProps) {
   return (
     <Dialog open={appointment !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
-        {appointment && <Details appointment={appointment} canManage={canManage} onClose={onClose} />}
+        {appointment && (
+          <Details appointment={appointment} canManage={canManage} canViewSession={canViewSession} onClose={onClose} />
+        )}
       </DialogContent>
     </Dialog>
   )
@@ -34,10 +43,12 @@ export function AppointmentDetailsDialog({ appointment, canManage, onClose }: Ap
 function Details({
   appointment,
   canManage,
+  canViewSession,
   onClose,
 }: {
   appointment: Appointment
   canManage: boolean
+  canViewSession: boolean
   onClose: () => void
 }) {
   const setStatus = useSetAppointmentStatus()
@@ -221,6 +232,14 @@ function Details({
             <CircleCheck aria-hidden /> Marcar como realizada
           </Button>
         </div>
+      )}
+
+      {canViewSession && hasStarted && appointment.status !== 'CANCELLED' && (
+        <Button asChild variant="secondary" className="justify-self-start">
+          <Link to={`/appointments/${appointment.id}/session`}>
+            <NotebookPen aria-hidden /> Ficha de la sesión
+          </Link>
+        </Button>
       )}
 
       <Button asChild variant="link" className="justify-self-start px-0">

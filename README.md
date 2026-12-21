@@ -43,6 +43,7 @@ src/
 │   ├── users/            # equipo de la organización (solo ADMIN)
 │   ├── patients/         # pacientes, consentimiento y auditoría (Fase 2)
 │   ├── agenda/           # calendario, citas, sesiones recurrentes y horarios (Fase 3)
+│   ├── clinical/         # ficha de sesión, notas privadas y objetivos (Fase 4)
 │   └── health/           # feature de ejemplo
 │       ├── api/          #   llamadas a la API
 │       ├── hooks/        #   hooks de React Query
@@ -84,7 +85,15 @@ Features que vienen según el plan:, `appointments` (Fase 3), `sessions` y `goal
 
 - El **access token vive solo en memoria** y el **refresh token en una cookie httpOnly** que gestiona la API. Al recargar la página, la app recupera la sesión llamando a `/auth/refresh`.
 - Si una petición responde 401, el cliente HTTP renueva la sesión una vez y reintenta (`core/http`).
-- Rutas: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/` (privada), `/agenda`, `/agenda/settings`, `/patients`, `/patients/new`, `/patients/:id`, `/patients/:id/edit` y `/users` (solo administradores). El control por rol en el front es solo de comodidad: la API vuelve a validar los permisos.
+- Rutas: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/` (privada), `/agenda`, `/agenda/settings`, `/appointments/:id/session`, `/patients`, `/patients/new`, `/patients/:id`, `/patients/:id/edit` y `/users` (solo administradores). El control por rol en el front es solo de comodidad: la API vuelve a validar los permisos.
+
+### Ficha clínica (Fase 4)
+
+Solo para profesionales de la salud (usuarios con profesión); la secretaría y un administrador que no atiende pacientes no ven nada de esto (la API también lo bloquea).
+
+- **Ficha de la sesión** (`/appointments/:id/session`, desde el detalle de una cita, el inicio o la línea de tiempo): campos propios de la profesión (la plantilla viene del servidor, así que kinesiología y psicología ven campos distintos), evolución, avance de cada objetivo y **nota privada**, que solo ve su autor (se indica en pantalla y el servidor nunca la envía a otros). Al guardar, la cita se marca como realizada.
+- **Ficha del paciente:** nueva sección "Ficha clínica" con los **objetivos terapéuticos** (crear, editar, cambiar de estado, barra de avance) y la **línea de tiempo** con las sesiones y los hitos de los objetivos.
+- Si no eres el profesional de la cita, la sesión se abre en solo lectura.
 
 ### Agenda (Fase 3)
 

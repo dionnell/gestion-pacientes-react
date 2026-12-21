@@ -65,7 +65,7 @@ export interface AuditEvent {
   action: 'READ' | 'CREATE' | 'UPDATE' | 'ARCHIVE' | 'RESTORE' | 'CONSENT'
   createdAt: string
   userName: string | null
-  metadata: { fields?: string[]; types?: string[] } | null
+  metadata: { fields?: string[]; types?: string[]; section?: string } | null
 }
 
 /** Lo que se envía a la API. Texto vacío significa "sin dato". */

@@ -1,4 +1,4 @@
-import { CalendarPlus, CircleCheck, UserX } from 'lucide-react'
+import { CalendarPlus, CircleCheck, NotebookPen, UserX } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getErrorMessage } from '@/core/http/api-error'
+import { useAuth } from '@/features/auth'
 import { useNow } from '@/hooks/use-now'
 import { formatClinicTime, formatDayLong, todayInClinic } from '@/lib/clinic-time'
 import { useAgenda, useSetAppointmentStatus } from '../hooks/use-agenda'
@@ -18,6 +19,8 @@ export function TodayAppointments() {
   const today = todayInClinic(now)
   const { data, isPending, isError } = useAgenda({ from: today, to: today }, undefined, { refetchIntervalMs: 60_000 })
   const setStatus = useSetAppointmentStatus()
+  const { user } = useAuth()
+  const isClinical = user?.profession != null
 
   const all = data?.appointments ?? []
   const appointments = all.filter((a) => a.status !== 'CANCELLED')
@@ -140,6 +143,13 @@ export function TodayAppointments() {
                             <UserX aria-hidden /> No asistió
                           </Button>
                         </>
+                      )}
+                      {isClinical && hasStarted && appointment.status !== 'CANCELLED' && (
+                        <Button asChild size="sm" variant="ghost">
+                          <Link to={`/appointments/${appointment.id}/session`}>
+                            <NotebookPen aria-hidden /> Sesión
+                          </Link>
+                        </Button>
                       )}
                       {appointment.status === 'NO_SHOW' && (
                         <Button

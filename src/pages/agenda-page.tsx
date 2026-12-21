@@ -187,6 +187,7 @@ export function AgendaPage() {
       <AppointmentDetailsDialog
         appointment={selectedAppointment}
         canManage={selectedAppointment ? canManage(selectedAppointment) : false}
+        canViewSession={user.profession !== null}
         onClose={() => setSelectedAppointment(null)}
       />
       <TimeBlockDetailsDialog

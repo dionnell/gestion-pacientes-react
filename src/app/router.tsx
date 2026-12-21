@@ -1,5 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
-import { RequireAuth, RequireRole } from '@/features/auth'
+import { RequireAuth, RequireClinicalStaff, RequireRole } from '@/features/auth'
 import { AppLayout } from './layout/app-layout'
 
 // Cada página se descarga cuando se visita (code splitting por ruta).
@@ -40,6 +40,15 @@ export const router = createBrowserRouter([
               {
                 path: '/agenda/settings',
                 lazy: async () => ({ Component: (await import('@/pages/agenda-settings-page')).AgendaSettingsPage }),
+              },
+            ],
+          },
+          {
+            element: <RequireClinicalStaff />,
+            children: [
+              {
+                path: '/appointments/:id/session',
+                lazy: async () => ({ Component: (await import('@/pages/session-page')).SessionPage }),
               },
             ],
           },
